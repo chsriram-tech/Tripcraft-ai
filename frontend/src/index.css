@@ -1,0 +1,174 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-deep: #0a223d;
+  --color-brand-dark: #0f2d52;
+  --color-brand-accent: #ff6d38;
+  --color-brand-accent-hover: #e65c2b;
+  --color-brand-light: #eef4ff;
+  --color-brand-surface: #f7f9fc;
+}
+
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root.dark {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background-color: var(--color-brand-surface);
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+input, textarea, select {
+  color: #0f172a !important; /* Dark slate for light mode */
+}
+
+.dark input, .dark textarea, .dark select {
+  color: #f1f5f9 !important; /* Light slate for dark mode */
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: rgba(255, 109, 56, 0.18);
+}
+
+/* ========= Global Component Utilities ========= */
+
+.glass-card {
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.3);
+  box-shadow: 0 4px 24px rgba(10, 34, 61, 0.06), 0 1px 4px rgba(10, 34, 61, 0.04);
+}
+
+.premium-shadow {
+  box-shadow: 0 8px 32px rgba(10, 34, 61, 0.1), 0 2px 8px rgba(10, 34, 61, 0.05);
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, #0a223d 0%, #143a6b 50%, #1a4a8a 100%);
+}
+
+.accent-glow {
+  box-shadow: 0 0 20px rgba(255, 109, 56, 0.3), 0 0 60px rgba(255, 109, 56, 0.1);
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c4c8d0;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a0a4ac;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 109, 56, 0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(255, 109, 56, 0); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s infinite;
+}
+
+/* Dark mode overrides */
+.dark body {
+  background-color: #0c1220;
+}
+
+.dark .glass-card {
+  background: rgba(15, 23, 42, 0.85);
+  border-color: rgba(51, 65, 85, 0.4);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* ========= Print Styles ========= */
+@media print {
+  @page {
+    margin: 0.55in;
+  }
+
+  html, body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .print\:hidden, header, footer, aside, button, input, textarea, select {
+    display: none !important;
+  }
+
+  .itinerary-content {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  section, article {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+}
